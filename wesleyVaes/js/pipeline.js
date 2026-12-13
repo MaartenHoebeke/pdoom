@@ -1034,6 +1034,7 @@
     aggregateThreeRuns: aggregateThreeRuns,
     simulateThreeLlmRuns: simulateThreeLlmRuns,
     runLiveLlmThreeRuns: runLiveLlmThreeRuns,
-    runClassificationPipeline: runClassificationPipeline
+    runClassificationPipeline: runClassificationPipeline,
+    buildClusterPrompt: buildClusterPrompt
   };
 });

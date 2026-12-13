@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vergelijk de varianten van p-doom.be</title>
+<meta name="claude:search" content="Beslispagina voor p-doom.be: vier varianten van de openingsklok, drie varianten van de motorkap-animatie, extra functies en persmateriaal naast elkaar met live voorbeelden, punten van 1 tot 5 en een berekende conclusie naast het advies. Ook wel A/B-vergelijking, keuzematrix of scorecard." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./extra.css" />
+</head>
+<body class="page-cmp">
+
+<header class="cmp-hero">
+  <div class="wrap">
+    <p class="kicker kicker-light">Ronde 2, beslispagina</p>
+    <h1 class="cmp-title">Welke versie zet de pers op scherp?</h1>
+    <p class="cmp-lead">Elke variant hieronder is echt gebouwd en draait live. Bekijk ze, geef punten van 1 tot 5 en beslis per functie of ze blijft. Onderaan rekent de pagina je keuze uit en zet ze naast mijn advies. Je punten blijven bewaard in deze browser.</p>
+    <div class="advice" aria-label="Advies in het kort">
+      <div><b>Opening</b><span>De klok, met de momentumlijn</span></div>
+      <div><b>Kop voor de pers</b><span>"1 op 4", met de bron in dezelfde zin</span></div>
+      <div><b>Motorkap</b><span>Scroll op de site, lab in de klas</span></div>
+      <div><b>Meeste momentum</b><span>De widget op nieuwssites</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="cmp-nav" aria-label="Onderdelen">
+  <div class="wrap">
+    <a href="#a">A. Opening</a>
+    <a href="#b">B. Motorkap</a>
+    <a href="#c">C. Extra functies</a>
+    <a href="#d">D. Voor de pers</a>
+    <a href="#e">E. Conclusie</a>
+  </div>
+</nav>
+
+<main>
+  <section class="cmp-sec" id="a">
+    <div class="wrap">
+      <p class="kicker kicker-red">A. Opening</p>
+      <h2 class="h2">Vier manieren om binnen te komen</h2>
+      <p class="lead">Wat ziet een journalist in de eerste drie seconden? Klik op een voorbeeld om de volledige pagina te openen.</p>
+      <div class="cmp-grid" id="heroGrid"></div>
+    </div>
+  </section>
+
+  <section class="cmp-sec" id="b">
+    <div class="wrap">
+      <p class="kicker kicker-red">B. Motorkap</p>
+      <h2 class="h2">Drie manieren om het model uit te leggen</h2>
+      <p class="lead">Zelfde zeven stappen, andere beleving. Het voorbeeld opent bij de motorkap.</p>
+      <div class="cmp-grid is-3" id="motorGrid"></div>
+    </div>
+  </section>
+
+  <section class="cmp-sec" id="c">
+    <div class="wrap">
+      <p class="kicker kicker-red">C. Extra functies</p>
+      <h2 class="h2">Houden, twijfel of schrappen</h2>
+      <p class="lead">Kleine stukken die je los kan aan- of uitzetten. Mijn voorstel staat telkens onder de knoppen.</p>
+      <ul class="feats" id="featList"></ul>
+    </div>
+  </section>
+
+  <section class="cmp-sec" id="d">
+    <div class="wrap">
+      <p class="kicker kicker-red">D. Voor de pers</p>
+      <h2 class="h2">Wat een redactie meteen kan gebruiken</h2>
+      <p class="lead">Vier nieuwe stukken die buiten de site werken. Hier tellen vooral schok en momentum.</p>
+      <div class="cmp-grid" id="pressGrid"></div>
+    </div>
+  </section>
+
+  <section class="cmp-sec concl" id="e">
+    <div class="wrap">
+      <p class="kicker kicker-red">E. Conclusie</p>
+      <h2 class="h2">Jouw keuze naast mijn advies</h2>
+      <p class="lead lead-dark" id="conclLead">Geef eerst een paar punten. De conclusie vult zich vanzelf.</p>
+      <div class="concl-grid">
+        <div class="concl-box is-you"><h3>Jouw keuze</h3><ul class="concl-list" id="conclYou"></ul></div>
+        <div class="concl-box"><h3>Mijn advies</h3><ul class="concl-list" id="conclMe"></ul></div>
+      </div>
+      <div class="concl-actions">
+        <button type="button" class="btn btn-red" id="copyConcl">Kopieer de conclusie</button>
+        <button type="button" class="btn btn-ghost" id="resetScores">Alle punten wissen</button>
+      </div>
+      <pre class="code" id="conclText" hidden></pre>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="./vergelijk.js"></script>
+</body>
+</html>

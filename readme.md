@@ -38,10 +38,12 @@ I voted (share on socials!!!)
 - **Wat:** een rustige, opvallende versie met een boodschap per scherm: de klok, de stem, de vier toekomsten, onder de motorkap en het nieuws. Hergebruikt de engine uit `wesleyVaes/js`.
 - **Onder de motorkap:** een animatie die de echte pipeline in de browser draait (ophalen, ontdubbelen, clusteren, 3 LLM-runs, mediaan, klok).
 - **Audit:** zie [docs/04-audit-en-cleanup.md](docs/04-audit-en-cleanup.md).
+- **Ronde 2, varianten voor de pers:** open [vergelijk.html](massimoDeNittis/vergelijk.html) om alle varianten naast elkaar te zien en punten te geven. Verder: [persmap](massimoDeNittis/pers.html), [widget](massimoDeNittis/widget.html) en [klasbord](massimoDeNittis/klasbord.html). Uitleg in [docs/05-ronde-2-varianten.md](docs/05-ronde-2-varianten.md).
 
 ## Lokaal draaien
 ```bash
 npm test                 # alle tests
 npm run serve:static     # open http://localhost:8080/massimoDeNittis/
+                         # varianten: http://localhost:8080/massimoDeNittis/vergelijk.html
 npm run serve            # volledige app met API op http://127.0.0.1:3030 (keys in wesleyVaes/.env, zie .env.example)
 ```

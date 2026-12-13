@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Klasbord p-doom.be</title>
+<meta name="claude:search" content="Schermvullende presentatie voor het digibord of een tv-studio: de AI-klok, de kans op een AI-einde, het volk tegen het nieuws, de daling sinds 2023 en een QR-code om mee te stemmen. Wisselt vanzelf van dia, zoals een kiosk- of lobbyscherm." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./extra.css" />
+</head>
+<body class="page-board">
+  <main class="board" id="board" aria-live="polite"></main>
+  <div class="board-bar">
+    <span class="board-brand"><span class="wordmark-dot" aria-hidden="true"></span>p-doom.be</span>
+    <div class="board-dots" id="boardDots"></div>
+    <div class="board-ctrls">
+      <button type="button" class="ctrl" id="bPrev" aria-label="Vorige dia">Vorige</button>
+      <button type="button" class="ctrl" id="bPlay">Pauze</button>
+      <button type="button" class="ctrl" id="bNext" aria-label="Volgende dia">Volgende</button>
+      <button type="button" class="ctrl ctrl-red" id="bFull">Volledig scherm</button>
+    </div>
+  </div>
+<script src="../wesleyVaes/js/schema.js"></script>
+<script src="../wesleyVaes/js/cox.js"></script>
+<script src="../wesleyVaes/js/pipeline.js"></script>
+<script src="../wesleyVaes/js/seed-data.js"></script>
+<script src="../wesleyVaes/js/api-engine.js"></script>
+<script src="../jeroen/qr.js"></script>
+<script src="./kern.js"></script>
+<script src="./klasbord.js"></script>
+</body>
+</html>

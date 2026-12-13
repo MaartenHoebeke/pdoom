@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>p-doom.be | Hoelang houdt de mens de regie over AI?</title>
+<meta name="claude:search" content="Risico-indicator over AI met een tikkende aftelklok, een ja-nee stemming en een animatie die toont hoe nieuws een getal wordt. Donker scherm met een groot getal, rode stemsectie en een stap-voor-stap pipeline. Lijkt op een doomsday clock voor kunstmatige intelligentie." />
 <meta name="description" content="Een open, controleerbare risico-indicator over AI. Nieuws gaat erin, een aftelklok komt eruit. Stem mee." />
 <meta property="og:title" content="p-doom.be | Hoelang houdt de mens de regie over AI?" />
 <meta property="og:description" content="Nieuws gaat erin, een aftelklok komt eruit. Stem mee." />
@@ -25,6 +26,7 @@
       <a href="#scenarios">Scenario's</a>
       <a href="#motorkap">Onder de motorkap</a>
       <a href="#nieuws">Nieuws</a>
+      <a href="./pers.html">Pers</a>
     </nav>
     <a class="btn btn-red btn-sm" href="#stem">Stem mee</a>
   </div>
@@ -32,20 +34,17 @@
 
 <main>
 
-  <!-- 1. De klok: één vraag, één getal -->
+  <!-- 1. De klok. De inhoud van heroBody hangt af van de gekozen variant (klok, kans, seconden, volk). -->
   <section id="klok" class="hero">
     <div class="wrap">
-      <p class="status-pill" id="statusPill"><span class="dot" aria-hidden="true"></span><span id="statusLabel">Status oranje: audit-plicht</span></p>
-      <h1 class="hero-q">Hoelang houdt de mens de regie over AI?</h1>
+      <div class="hero-top">
+        <p class="status-pill" id="statusPill"><span class="dot" aria-hidden="true"></span><span id="statusLabel">Status oranje: audit-plicht</span></p>
+        <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false">Geluid uit</button>
+      </div>
 
-      <p class="hero-number" aria-live="polite">
-        <span id="t50Big">6,3</span><span class="hero-unit">jaar</span>
-      </p>
+      <div id="heroBody" aria-live="off"></div>
 
-      <p class="hero-tick">
-        <span class="mono" id="tick">-</span>
-        <span class="hero-tick-label">tot het mediane kantelpunt, ca. <strong id="t50Year">2032</strong></span>
-      </p>
+      <div class="momentum" id="momentum"></div>
 
       <div class="split" id="heroSplit" role="img" aria-label="Verdeling van de vier scenario's"></div>
       <ul class="split-legend" id="heroLegend"></ul>
@@ -57,7 +56,7 @@
     </div>
   </section>
 
-  <!-- 2. Stem: rood, groot, niets anders -->
+  <!-- 2. Stem -->
   <section id="stem" class="vote">
     <div class="wrap vote-inner">
       <p class="kicker kicker-light">De stem van het volk, <span id="voteCount">342</span> stemmen</p>
@@ -70,16 +69,12 @@
 
       <div class="vote-result" id="voteResult" hidden>
         <p class="vote-headline" id="voteHeadline"></p>
-        <div class="vote-bar" aria-hidden="true">
-          <div class="vote-bar-ja" id="voteBarJa"></div>
-        </div>
-        <div class="vote-bar-labels mono">
-          <span id="voteJaPct">28%</span><span id="voteNeePct">72%</span>
-        </div>
+        <div class="vote-bar" aria-hidden="true"><div class="vote-bar-ja" id="voteBarJa"></div></div>
+        <div class="vote-bar-labels mono"><span id="voteJaPct"></span><span id="voteNeePct"></span></div>
         <p class="vote-impact" id="voteImpact"></p>
         <div class="vote-actions">
           <button type="button" class="btn btn-white" id="shareBtn">Deel je stem</button>
-          <a class="btn btn-outline-light" href="../jeroen/index.html">Maak je I voted-kaart</a>
+          <a class="btn btn-outline-light" href="./pers.html#kaarten">Bekijk de deelkaarten</a>
           <button type="button" class="linkish" id="revoteBtn">Stem wijzigen</button>
         </div>
       </div>
@@ -96,32 +91,38 @@
     </div>
   </section>
 
-  <!-- 4. Onder de motorkap -->
+  <!-- 4. Onder de motorkap. Modus auto, scroll of lab. -->
   <section id="motorkap" class="section section-dark">
     <div class="wrap">
       <p class="kicker kicker-red">Onder de motorkap</p>
-      <h2 class="h2">Zo wordt nieuws een getal</h2>
-      <p class="lead lead-dark">Dit is geen filmpje. Je kijkt naar de echte pipeline van <span class="nobr">p-doom.be</span>, die hier in je browser draait op vijf nieuwsartikels.</p>
+      <h2 class="h2" id="engineTitle">Zo wordt nieuws een getal</h2>
+      <p class="lead lead-dark" id="engineLead">Dit is geen filmpje. Je kijkt naar de echte pipeline van <span class="nobr">p-doom.be</span>, die hier in je browser draait.</p>
 
-      <div class="engine">
+      <p class="demo-label" id="demoLabel"></p>
+
+      <div class="engine" id="engine">
         <ol class="engine-steps" id="engineSteps"></ol>
         <div class="engine-stage-wrap">
           <div class="engine-stage" id="engineStage" aria-live="polite"></div>
-          <div class="engine-controls">
+          <div class="engine-controls" id="engineControls">
             <button type="button" class="ctrl" id="enginePlay" aria-label="Pauzeren">Pauze</button>
             <button type="button" class="ctrl" id="engineRestart">Opnieuw</button>
+            <button type="button" class="ctrl ctrl-red" id="engineLive">Nieuws van vandaag</button>
             <span class="engine-hint" id="engineHint">Klik op een stap om erheen te springen.</span>
           </div>
         </div>
       </div>
+
+      <div class="lab" id="lab" hidden></div>
     </div>
   </section>
 
-  <!-- 5. Nieuws: kort, alleen wat telt -->
+  <!-- 5. Nieuws -->
   <section id="nieuws" class="section section-light">
     <div class="wrap">
       <p class="kicker">Laatste gebeurtenissen</p>
       <h2 class="h2">Wat de klok liet bewegen</h2>
+      <p class="lead">Klik op een gebeurtenis en zie onder de motorkap waarom ze de klok verzette.</p>
       <ol class="news" id="newsList"></ol>
       <p class="more">
         <a class="btn btn-dark" href="../wesleyVaes/index.html">Alle gebeurtenissen, verloop en methode</a>
@@ -133,8 +134,8 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p><strong>p-doom.be</strong> is een project van de cursisten <a href="https://www.syntrapxl.be">Full stack &amp; AI automation developer</a> van SyntraPXL.</p>
-    <p class="footer-note">Geen orakel. Een open en controleerbare indicator die meet hoe nieuws de risicoverdeling verschuift ten opzichte van een vaste startwaarde. Alle formules en LLM-beoordelingen staan op de methodepagina.</p>
+    <p><strong>p-doom.be</strong> is een project van de cursisten <a href="https://www.syntrapxl.be">Full stack &amp; AI automation developer</a> van SyntraPXL. <a href="./pers.html">Persmap</a>. <a href="./klasbord.html">Klasbord</a>. <a href="./vergelijk.html">Varianten vergelijken</a>.</p>
+    <p class="footer-note">Geen orakel. Een open en controleerbare indicator die meet hoe nieuws de risicoverdeling verschuift ten opzichte van een vaste startwaarde. Alle formules en LLM-beoordelingen staan op de methodepagina. Prototype met voorbeelddata.</p>
   </div>
 </footer>
 
@@ -143,8 +144,10 @@
 <script src="../wesleyVaes/js/schema.js"></script>
 <script src="../wesleyVaes/js/cox.js"></script>
 <script src="../wesleyVaes/js/pipeline.js"></script>
+<script src="../wesleyVaes/js/live-fetcher.js"></script>
 <script src="../wesleyVaes/js/seed-data.js"></script>
 <script src="../wesleyVaes/js/api-engine.js"></script>
+<script src="./kern.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

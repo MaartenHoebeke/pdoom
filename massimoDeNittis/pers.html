@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Persmap p-doom.be</title>
+<meta name="claude:search" content="Persmap van p-doom.be met kant-en-klare koppen, kerncijfers, deelkaarten van 1200 bij 630 en een insluitbare live AI-klok voor nieuwssites. Rode kopband met een groot cijfer, daaronder koppen met kopieerknoppen. Ook wel press kit of mediakit." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./extra.css" />
+</head>
+<body class="page-pers">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="wordmark" href="./index.html"><span class="wordmark-dot" aria-hidden="true"></span><span>p-doom</span><span class="wordmark-tld">.be</span></a>
+    <nav class="topnav" aria-label="Persmap">
+      <a href="#koppen">Koppen</a>
+      <a href="#cijfers">Cijfers</a>
+      <a href="#kaarten">Beelden</a>
+      <a href="#widget">Widget</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="./index.html">Naar de site</a>
+  </div>
+</header>
+
+<main>
+  <section class="pers-hero">
+    <div class="wrap">
+      <p class="kicker kicker-light">Persmap, <span id="persDate"></span></p>
+      <h1 class="pers-title" id="persTitle"></h1>
+      <div class="pers-figs">
+        <div><span class="pf-num" id="pfOdds"></span><span class="pf-lbl">kans op een AI-einde voor 2036, volgens het nieuws</span></div>
+        <div><span class="pf-num" id="pfT50"></span><span class="pf-lbl">regie over AI, mediaan kantelpunt <b id="pfMonth"></b></span></div>
+        <div><span class="pf-num" id="pfLost"></span><span class="pf-lbl">regie verloren sinds <span id="pfFrom"></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="koppen" class="section section-light">
+    <div class="wrap">
+      <h2 class="h2">Koppen om over te nemen</h2>
+      <p class="lead">Elke kop noemt zijn bron. Neem ze letterlijk over of pas ze aan.</p>
+      <ol class="heads" id="heads"></ol>
+    </div>
+  </section>
+
+  <section id="cijfers" class="section section-paper2">
+    <div class="wrap">
+      <h2 class="h2">Kerncijfers</h2>
+      <div class="figs" id="figs"></div>
+      <p class="small-note">Prototype met voorbeelddata. In de live versie worden deze cijfers dagelijks herberekend uit het nieuws.</p>
+    </div>
+  </section>
+
+  <section id="kaarten" class="section section-light">
+    <div class="wrap">
+      <h2 class="h2">Beelden voor sociale media en de krant</h2>
+      <p class="lead">1200 bij 630 pixels, de maat van LinkedIn, X en WhatsApp. De cijfers zijn altijd van vandaag.</p>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <p class="small-note">Lukt downloaden niet? Klik met de rechtermuisknop op het beeld en kies Afbeelding opslaan.</p>
+    </div>
+  </section>
+
+  <section id="widget" class="section section-dark">
+    <div class="wrap widget-wrap">
+      <div>
+        <h2 class="h2">De live klok op je eigen site</h2>
+        <p class="lead lead-dark">Plak deze code in een artikel. De klok tikt mee en verspringt zodra het nieuws de klok verzet. Elke ingesloten klok brengt nieuwe lezers. De code werkt zodra de site live staat op p-doom.be.</p>
+        <pre class="code" id="embedCode"></pre>
+        <button type="button" class="btn btn-red" id="copyEmbed">Kopieer de code</button>
+      </div>
+      <iframe class="widget-preview" src="./widget.html" title="Voorbeeld van de AI-klok widget" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="h2">Zo werkt het</h2>
+        <ol class="plain-steps">
+          <li>Elke dag leest p-doom.be het AI-nieuws: overheden, kranten, onderzoek en AI-labs.</li>
+          <li>Een taalmodel beoordeelt elke gebeurtenis drie keer, los van elkaar. De mediaan telt, betrouwbare bronnen wegen zwaarder.</li>
+          <li>Een openbaar risicomodel zet die scores om in vier toekomstscenario's en een aftelklok.</li>
+        </ol>
+        <p><a class="btn btn-dark" href="./index.html#motorkap">Bekijk de motorkap</a></p>
+      </div>
+      <div>
+        <h2 class="h2">Eerlijk over de grenzen</h2>
+        <ul class="plain-list">
+          <li>Het is geen voorspelling, maar een meting van hoe het nieuws de risico's doet verschuiven.</li>
+          <li>De startwaarden zijn een keuze, gebaseerd op AI 2027 en recent onderzoek naar AI-risico.</li>
+          <li>Alle formules, bronnen, prompts en LLM-antwoorden zijn openbaar en na te rekenen.</li>
+          <li>De stem van het volk is een peiling, geen representatieve steekproef.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper2">
+    <div class="wrap">
+      <h2 class="h2">Contact</h2>
+      <dl class="contact">
+        <dt>Project</dt><dd>p-doom.be, een initiatief van de cursisten Full stack &amp; AI automation developer van SyntraPXL</dd>
+        <dt>Woordvoerder</dt><dd>nog in te vullen</dd>
+        <dt>E-mail en telefoon</dt><dd>nog in te vullen</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../wesleyVaes/js/schema.js"></script>
+<script src="../wesleyVaes/js/cox.js"></script>
+<script src="../wesleyVaes/js/pipeline.js"></script>
+<script src="../wesleyVaes/js/seed-data.js"></script>
+<script src="../wesleyVaes/js/api-engine.js"></script>
+<script src="./kern.js"></script>
+<script src="./pers.js"></script>
+</body>
+</html>

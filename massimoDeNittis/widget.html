@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI-klok van p-doom.be</title>
+<meta name="claude:search" content="Kleine insluitbare widget met een tikkende AI-klok: hoeveel jaar de mens nog de regie houdt over AI, met status en een balk van vier scenario's. Donkere kaart voor nieuwssites, zoals een live ticker." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500&family=Lato:wght@400;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./extra.css" />
+</head>
+<body class="page-widget">
+  <a class="widget" href="./index.html" target="_blank" rel="noopener">
+    <span class="w-top"><span class="w-brand"><span class="wordmark-dot" aria-hidden="true"></span>AI-klok</span><span class="w-status" id="wStatus"></span></span>
+    <span class="w-q">De mens houdt de regie over AI nog</span>
+    <span class="w-num"><span id="wT50"></span><small>jaar</small></span>
+    <span class="w-tick mono" id="wTick"></span>
+    <span class="split" id="wSplit"></span>
+    <span class="w-foot">p-doom.be, open nieuwsmodel. Hoe werkt het?</span>
+  </a>
+<script src="../wesleyVaes/js/schema.js"></script>
+<script src="../wesleyVaes/js/cox.js"></script>
+<script src="../wesleyVaes/js/pipeline.js"></script>
+<script src="../wesleyVaes/js/seed-data.js"></script>
+<script src="../wesleyVaes/js/api-engine.js"></script>
+<script src="./kern.js"></script>
+<script src="./widget.js"></script>
+</body>
+</html>
