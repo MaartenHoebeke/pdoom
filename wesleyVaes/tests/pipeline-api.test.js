@@ -989,3 +989,35 @@ test("server.js: cross-site en same-site aanvragen enkel met expliciet toegelate
   assert.equal(ok.status, 200);
   assert.equal(ok.headers["access-control-allow-origin"], "https://p-doom.be");
 });
+
+test("api-engine.js: live-ingest met meer dan 60 artikels wordt begrensd in plaats van HTTP 400", async function () {
+  var engine = ApiEngine.createApiEngine();
+  var sources = ["google_news", "arxiv", "hn_algolia", "rss"];
+  var articles = [];
+  sources.forEach(function (src) {
+    for (var i = 0; i < 25; i += 1) {
+      articles.push({
+        title: src + " artikel " + i + " over frontier AI governance",
+        summary: "Samenvatting " + i,
+        url: "https://example.org/" + src + "/" + i,
+        publisher: src,
+        source_category: "media",
+        published_at: new Date(Date.UTC(2026, 11, 1, 12, i)).toISOString(),
+        live_source: src
+      });
+    }
+  });
+  var fakeFetcher = {
+    fetchLiveNews: async function () {
+      return { articles: articles, source_statuses: [], fetched_at: "2026-12-14T00:00:00Z", query_used: "x" };
+    }
+  };
+
+  var res = await engine.ingestLiveNews({ liveFetcher: fakeFetcher, mode: "simulator", commit: false });
+  assert.equal(res.live_fetch.fetched_articles, 100);
+  assert.equal(res.live_fetch.classified_articles, 60);
+  assert.equal(res.live_fetch.truncated, true);
+
+  // Directe classify-aanvragen boven de limiet blijven geweigerd.
+  await assert.rejects(engine.classifyArticles({ articles: articles, mode: "simulator" }), /max 60/);
+});
