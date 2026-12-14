@@ -99,7 +99,7 @@ export const TEAM_MEMBERS = [
     initials: "MH",
     role: "Cursist",
     track: "Full stack & AI automation developer · SyntraPXL",
-    accent: "#4E5460",
+    accent: "#FBBA00",
     linkedinUrl: "https://www.linkedin.com/search/results/people/?keywords=Maarten%20Hoebeke",
     focus: "Full-stack engineering, datamodellering, API-integraties & automatiseringspipelines",
     bio: "Cursist Full stack & AI automation developer bij SyntraPXL. Geboeid door schaalbare backend-logica, geautomatiseerde dataverwerking en het koppelen van AI-modellen aan echte webapps.",
