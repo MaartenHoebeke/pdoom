@@ -954,3 +954,38 @@ test("api-engine.js & server.js: GET /api/events?live=1, POST /api/pipeline/inge
   );
   assert.ok(liveDrivers.doom > 0.4, "expected is_live event with fresh fetched_at to shift doom driver");
 });
+
+// ---------- Origin-beleid (review PR #5) ----------
+
+test("server.js: cross-site en same-site aanvragen enkel met expliciet toegelaten Origin", async function (t) {
+  var allow = ["https://p-doom.be"];
+  function req(headers) { return { headers: Object.assign({ host: "api.p-doom.be" }, headers) }; }
+  var blocked = ServerMod.isCrossSiteBlocked;
+
+  // <img src> vanaf een vreemde site: geen Origin, wel Sec-Fetch-Site. Ook met een allowlist geweigerd.
+  assert.equal(blocked(req({ "sec-fetch-site": "cross-site" }), allow), true);
+  assert.equal(blocked(req({ "sec-fetch-site": "cross-site" }), []), true);
+  // Origin-loze aanvraag vanaf een zuster-subdomein.
+  assert.equal(blocked(req({ "sec-fetch-site": "same-site" }), allow), true);
+  // Vreemde Origin.
+  assert.equal(blocked(req({ origin: "https://evil.example", "sec-fetch-site": "cross-site" }), allow), true);
+  // Toegelaten Origin, cross-site of same-site.
+  assert.equal(blocked(req({ origin: "https://p-doom.be", "sec-fetch-site": "cross-site" }), allow), false);
+  assert.equal(blocked(req({ origin: "https://p-doom.be", "sec-fetch-site": "same-site" }), allow), false);
+  // Same-origin UI, adresbalk en niet-browser clients blijven werken.
+  assert.equal(blocked(req({ "sec-fetch-site": "same-origin" }), allow), false);
+  assert.equal(blocked(req({ origin: "https://api.p-doom.be", "sec-fetch-site": "same-origin" }), allow), false);
+  assert.equal(blocked(req({ "sec-fetch-site": "none" }), allow), false);
+  assert.equal(blocked(req({}), allow), false);
+
+  // Integratie: de server weigert de origin-loze cross-site aanvraag, ook met een allowlist.
+  var server = ServerMod.createServer({ allowedOrigins: allow });
+  await new Promise(function (r) { server.listen(0, "127.0.0.1", r); });
+  t.after(function () { server.close(); });
+  var port = server.address().port;
+  var res = await rawHttpRequest(port, "GET", "/api/dashboard", null, { "Sec-Fetch-Site": "cross-site" });
+  assert.equal(res.status, 403);
+  var ok = await rawHttpRequest(port, "GET", "/api/dashboard", null, { "Origin": "https://p-doom.be", "Sec-Fetch-Site": "cross-site" });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers["access-control-allow-origin"], "https://p-doom.be");
+});
